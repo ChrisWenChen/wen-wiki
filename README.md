@@ -12,4 +12,4 @@ Copy an existing entry in `entries/`. Use a lowercase English slug as the filena
 - Write the body in Markdown. Use one dollar sign on each side of inline math, and two dollar signs on standalone opening and closing lines for display math. Link to another entry with `[Title](#entry/entry-slug)`.
 - Use `"sample": true` to mark a demo entry.
 
-Run `npm ci` to install the build dependencies and `npm run build` to update the index. Open `dist/index.html` for a local preview, or publish `dist/` as a static site.
+Run `npm ci` to install the build dependencies and `npm run build` to update the index. Open `dist/index.html` for a local preview. Push to `main` to rebuild and deploy the wiki to GitHub Pages.
