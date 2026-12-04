@@ -1,6 +1,7 @@
 'use strict';
 
 const entries = window.wikiEntries;
+const regularEntries = entries.filter((entry) => !entry.sample);
 const entriesById = new Map(entries.map((entry) => [entry.id, entry]));
 
 const home = document.querySelector('#home');
@@ -18,8 +19,7 @@ const updates = new Map();
 const dayButtons = new Map();
 let activeDay = '';
 
-for (const entry of entries) {
-  if (entry.sample) continue;
+for (const entry of regularEntries) {
   for (const day of entry.history) {
     if (!updates.has(day)) updates.set(day, []);
     updates.get(day).push(entry);
@@ -192,7 +192,7 @@ document.addEventListener('keydown', (event) => {
 });
 window.addEventListener('hashchange', route);
 document.querySelector('#year').textContent = String(new Date().getFullYear());
-renderList(recentList, entries.slice(0, 5), 'No entries yet.', true);
+renderList(recentList, regularEntries.slice(0, 5), 'No updates yet.', true);
 renderActivity();
 renderResults();
 route();
