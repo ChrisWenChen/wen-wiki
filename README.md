@@ -4,7 +4,19 @@ A static personal wiki. The Markdown sources are in `entries/`. The site and its
 
 ## Add or update an entry
 
-Copy an existing entry in `entries/`. Use a lowercase English slug as the filename, such as `my-note.md` for the permalink `#entry/my-note`. The file starts with JSON metadata between two lines containing `---`.
+Create a Markdown file in `entries/`. Use a lowercase English slug in the filename. For example, `my-note.md` opens at `#entry/my-note`. Start the file with JSON metadata between two lines containing `---`.
+
+```text
+---
+{
+  "title": "My note",
+  "summary": "A short description of the note.",
+  "updated": "2026-12-03"
+}
+---
+
+Write the entry here.
+```
 
 - Set `title`, `summary`, and `updated`. Use `YYYY-MM-DD` dates.
 - Use optional `aliases` to add alternate names or search terms.
