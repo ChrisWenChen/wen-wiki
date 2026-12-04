@@ -1,0 +1,15 @@
+# Wen’s wiki
+
+A static personal wiki. The Markdown sources are in `entries/`. The site and its generated search index are in `dist/`.
+
+## Add or update an entry
+
+Copy an existing entry in `entries/`. Use a lowercase English slug as the filename, such as `my-note.md` for the permalink `#entry/my-note`. The file starts with JSON metadata between two lines containing `---`.
+
+- Set `title`, `summary`, and `updated`. Use `YYYY-MM-DD` dates.
+- Use optional `aliases` to add alternate names or search terms.
+- Set a new `updated` date when revising an entry.
+- Write the body in Markdown. Use one dollar sign on each side of inline math, and two dollar signs on standalone opening and closing lines for display math. Link to another entry with `[Title](#entry/entry-slug)`.
+- Use `"sample": true` to mark a demo entry.
+
+Run `npm ci` to install the build dependencies and `npm run build` to update the index. Open `dist/index.html` for a local preview, or publish `dist/` as a static site.

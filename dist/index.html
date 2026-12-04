@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Wen Chen’s personal wiki.">
+  <meta name="theme-color" content="#f4f7fa">
+  <title>Wen’s wiki</title>
+  <link rel="icon" href="./icon.png" type="image/png">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./entries.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap header-inner">
+      <a class="brand" href="#" aria-label="Wen’s wiki home">
+        <img class="brand-icon" src="./icon.png" alt="" width="32" height="32">
+        <span>Wen’s wiki</span>
+      </a>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <div id="home">
+      <section class="hero" aria-labelledby="site-title">
+        <h1 id="site-title">Wen’s wiki</h1>
+        <form id="search-form" role="search">
+          <label class="sr-only" for="search">Search entries</label>
+          <span class="search-icon" aria-hidden="true"></span>
+          <input id="search" type="search" placeholder="Search entries…" autocomplete="off">
+          <kbd aria-hidden="true">/</kbd>
+        </form>
+        <noscript><p>Enable JavaScript to search entries.</p></noscript>
+      </section>
+
+      <section id="results" class="panel search-results" aria-labelledby="list-title" hidden>
+        <header class="panel-head">
+          <h2 id="list-title" tabindex="-1">Search results</h2>
+          <span class="panel-meta" id="result-count" role="status"></span>
+        </header>
+        <ul id="entries" class="entry-list"></ul>
+      </section>
+
+    </div>
+
+    <article id="article" class="article" hidden></article>
+  </main>
+  <footer class="wrap site-footer">
+    <span>© <span id="year">2026</span> Wen Chen</span>
+    <a href="https://chriswenchen.github.io/">Personal website</a>
+  </footer>
+</body>
+</html>
