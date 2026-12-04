@@ -31,7 +31,7 @@
           <input id="search" type="search" placeholder="Search entries…" autocomplete="off">
           <kbd aria-hidden="true">/</kbd>
         </form>
-        <noscript><p>Enable JavaScript to search entries.</p></noscript>
+        <noscript><p>Enable JavaScript to browse entries and view activity.</p></noscript>
       </section>
 
       <section id="results" class="panel search-results" aria-labelledby="list-title" hidden>
@@ -42,6 +42,30 @@
         <ul id="entries" class="entry-list"></ul>
       </section>
 
+      <section id="recent" class="panel" aria-labelledby="recent-title">
+        <header class="panel-head">
+          <h2 id="recent-title">Recent updates</h2>
+        </header>
+        <ul id="recent-entries" class="entry-list"></ul>
+      </section>
+
+      <section id="activity" class="panel" aria-labelledby="activity-title">
+        <header class="panel-head">
+          <h2 id="activity-title">Activity</h2>
+          <span class="panel-meta" id="update-count"></span>
+        </header>
+        <div class="activity-body">
+          <div class="heat-scroll" id="heat-scroll" tabindex="0" aria-label="Activity calendar for the past year">
+            <div class="weekdays" aria-hidden="true"><span>Mon</span><span>Wed</span><span>Fri</span></div>
+            <div class="heat-grid" id="heat-grid"></div>
+          </div>
+          <div class="activity-foot">
+            <span class="heat-key" aria-label="Activity scale from fewer to more updates">
+              Less <i class="day level-0"></i><i class="day level-1"></i><i class="day level-2"></i><i class="day level-3"></i><i class="day level-4"></i> More
+            </span>
+          </div>
+        </div>
+      </section>
     </div>
 
     <article id="article" class="article" hidden></article>

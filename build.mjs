@@ -42,15 +42,15 @@ const entries = await Promise.all(files.map(async (filename) => {
     const frontMatter = /^---\n([\s\S]+?)\n---\n([\s\S]*)$/.exec(raw);
     if (!frontMatter) throw new Error('Add a JSON metadata block between two --- lines.');
     const [, metadata, body] = frontMatter;
-    const { title, summary, updated, aliases = [], sample = false } = JSON.parse(metadata);
+    const { title, summary, updated, aliases = [], history = [], sample = false } = JSON.parse(metadata);
     if (![title, summary, body].every((value) => typeof value === 'string' && value.trim())) {
       throw new Error('A title, summary, and Markdown body are required.');
     }
     if (!Array.isArray(aliases) || aliases.some((alias) => typeof alias !== 'string' || !alias.trim())) {
       throw new Error('Aliases must be an array of nonempty strings.');
     }
-    if (!isDate(updated)) {
-      throw new Error('Use a YYYY-MM-DD updated date.');
+    if (!isDate(updated) || !Array.isArray(history) || history.some((day) => !isDate(day) || day > updated)) {
+      throw new Error('Use YYYY-MM-DD dates, with history on or before updated.');
     }
     const tokens = markdown.lexer(body);
     const words = [];
@@ -61,6 +61,7 @@ const entries = await Promise.all(files.map(async (filename) => {
     });
     return {
       id, title, summary, updated, sample: sample === true,
+      history: [...new Set([...history, updated])].sort(),
       search: [title, summary, ...aliases, ...words].join('\n').normalize('NFKC').toLocaleLowerCase('en'),
       html: markdown.parser(tokens),
     };
