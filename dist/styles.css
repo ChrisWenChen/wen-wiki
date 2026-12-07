@@ -128,6 +128,10 @@ button.day { cursor: pointer; }
 .equation-number { flex: none; font-size: 0.9rem; }
 .article-body pre code { padding: 0; background: transparent; }
 .article-body a { text-decoration: underline; text-underline-offset: 0.2em; }
+.reference-list { margin: 0.9rem 0; padding: 0; list-style: none; counter-reset: reference; }
+.reference-list li { position: relative; padding-inline-start: 2.1em; counter-increment: reference; }
+.reference-list li + li { margin-top: 0.4rem; }
+.reference-list li::before { content: "[" counter(reference) "]"; position: absolute; inset-inline-start: 0; font-variant-numeric: tabular-nums; }
 .article-updates { margin-top: 2rem; padding-top: 1.15rem; border-top: 1px solid var(--border); }
 .article-updates h2 { margin: 0 0 0.55rem; font-size: 1rem; }
 .update-list { margin: 0; padding: 0; list-style: none; }

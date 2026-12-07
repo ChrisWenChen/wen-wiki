@@ -116,7 +116,7 @@ Now suppose the semiconductor conducts better after doping. Are there more carri
 
 ## References
 
-<ol>
+<ol class="reference-list" role="list">
   <li id="ref-tong">David Tong, <a href="https://davidtong.org/teaching/quantum-hall-effect/"><cite>Lectures on the Quantum Hall Effect</cite></a> (2016), §1.2.2, pp. 9–10.</li>
   <li id="ref-girvin-yang">Steven M. Girvin and Kun Yang, <a href="https://www.cambridge.org/highereducation/books/modern-condensed-matter-physics/F0A27AC5DEA8A40EA6EA5D727ED8B14E/integer-quantum-hall-effect/C1A05B40B619413FFB90BFE532A1D2D3"><cite>Modern Condensed Matter Physics</cite></a> (Cambridge University Press, 2019), §12.1, pp. 301–302, Eq. (12.3).</li>
 </ol>
