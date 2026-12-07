@@ -1,0 +1,102 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\definecolor{ink}{HTML}{23374D}
+\definecolor{current}{HTML}{174D83}
+\definecolor{slice}{HTML}{9F4B16}
+\definecolor{topface}{HTML}{EAF3FA}
+\definecolor{frontface}{HTML}{D9E8F5}
+\definecolor{endface}{HTML}{BFD6E8}
+
+\begin{document}
+\begin{tikzpicture}[
+  x={(1cm,0cm)}, y={(0.48cm,0.40cm)}, z={(0cm,1cm)},
+  line cap=round, line join=round, >=Stealth,
+  every node/.style={text=ink,inner sep=2pt},
+  outline/.style={draw=ink,line width=0.65pt},
+  circuit/.style={draw=ink,line width=0.85pt},
+  extension/.style={draw=ink!60,line width=0.4pt},
+  dimension/.style={draw=ink,line width=0.45pt,<->},
+  section edge/.style={draw=slice,line width=0.55pt}
+]
+  \def\sampleLength{6.3}
+  \def\sampleWidth{2.0}
+  \def\sampleHeight{1.12}
+  \def\cutStart{3.28}
+  \def\cutEnd{3.75}
+
+  \coordinate (left terminal) at (0,1.55,0.96);
+  \coordinate (right terminal) at (\sampleLength,1,0.56);
+  \coordinate (left extent) at (-1.03,0,0);
+  \coordinate (right extent) at (8.20,0,0);
+  \coordinate (positive plate) at (3.38,0,-1.38);
+  \coordinate (negative plate) at (3.57,0,-1.38);
+
+  % Draw the lead to the far end face before the faces that occlude it.
+  \draw[circuit] (left terminal) -- (left terminal -| left extent)
+    |- (positive plate);
+
+  % Visible faces of the rectangular conductor.
+  \fill[frontface] (0,0,0) -- (\sampleLength,0,0) --
+    (\sampleLength,0,\sampleHeight) -- (0,0,\sampleHeight) -- cycle;
+  \fill[topface] (0,0,\sampleHeight) -- (\sampleLength,0,\sampleHeight) --
+    (\sampleLength,\sampleWidth,\sampleHeight) -- (0,\sampleWidth,\sampleHeight) -- cycle;
+  \fill[endface] (\sampleLength,0,0) -- (\sampleLength,\sampleWidth,0) --
+    (\sampleLength,\sampleWidth,\sampleHeight) -- (\sampleLength,0,\sampleHeight) -- cycle;
+
+  % Shade the visible faces of the counting slice.
+  \fill[slice!22!frontface] (\cutStart,0,0) -- (\cutEnd,0,0) --
+    (\cutEnd,0,\sampleHeight) -- (\cutStart,0,\sampleHeight) -- cycle;
+  \fill[slice!26!topface] (\cutStart,0,\sampleHeight) -- (\cutEnd,0,\sampleHeight) --
+    (\cutEnd,\sampleWidth,\sampleHeight) -- (\cutStart,\sampleWidth,\sampleHeight) -- cycle;
+  \draw[outline] (0,0,0) -- (\sampleLength,0,0) --
+    (\sampleLength,\sampleWidth,0) -- (\sampleLength,\sampleWidth,\sampleHeight) --
+    (0,\sampleWidth,\sampleHeight) -- (0,0,\sampleHeight) -- cycle;
+  \draw[outline] (0,0,\sampleHeight) -- (\sampleLength,0,\sampleHeight)
+    -- (\sampleLength,\sampleWidth,\sampleHeight);
+  \draw[outline] (\sampleLength,0,0) -- (\sampleLength,0,\sampleHeight);
+
+  % Close both cross sections and join their four corners to outline the slice.
+  \foreach \edge in {\cutStart,\cutEnd} {
+    \draw[section edge,densely dashed] (\edge,0,0) -- (\edge,\sampleWidth,0)
+      -- (\edge,\sampleWidth,\sampleHeight);
+    \draw[section edge] (\edge,0,0) -- (\edge,0,\sampleHeight)
+      -- (\edge,\sampleWidth,\sampleHeight);
+  }
+  \draw[section edge,densely dashed] (\cutStart,\sampleWidth,0) -- (\cutEnd,\sampleWidth,0);
+  \draw[section edge] (\cutStart,0,0) -- (\cutEnd,0,0)
+    (\cutStart,0,\sampleHeight) -- (\cutEnd,0,\sampleHeight)
+    (\cutStart,\sampleWidth,\sampleHeight) -- (\cutEnd,\sampleWidth,\sampleHeight);
+
+  \draw[draw=current,line width=1.1pt,->] (0.67,0.9,\sampleHeight)
+    -- (2.65,0.9,\sampleHeight) node[midway,above,text=current] {$I_x$};
+
+  % Sample dimensions.
+  \draw[extension] (0,\sampleWidth,2.14) -- (0,\sampleWidth,1.99);
+  \draw[extension] (\sampleLength,\sampleWidth,2.14) -- (\sampleLength,\sampleWidth,1.99);
+  \draw[dimension] (0,\sampleWidth,2.07) -- node[above] {$L$} (\sampleLength,\sampleWidth,2.07);
+  \draw[extension] (\sampleLength,0,\sampleHeight) -- (\sampleLength,0,1.72);
+  \draw[extension] (\sampleLength,\sampleWidth,\sampleHeight) -- (\sampleLength,\sampleWidth,1.72);
+  \draw[dimension] (\sampleLength,0,1.68) -- node[above left,inner sep=1pt] {$W$}
+    (\sampleLength,\sampleWidth,1.68);
+  \draw[extension] (0,0,0) -- (-0.34,0,0);
+  \draw[extension] (0,0,\sampleHeight) -- (-0.34,0,\sampleHeight);
+  \draw[dimension] (-0.28,0,0) -- node[left] {$H$} (-0.28,0,\sampleHeight);
+
+  \draw[circuit] (right terminal) -- (right terminal -| right extent)
+    |- (negative plate);
+  \fill[ink] (right terminal) circle[radius=1.7pt];
+  \draw[circuit,line width=1.05pt] ($(positive plate)+(0,0,-0.25)$) -- ($(positive plate)+(0,0,0.25)$);
+  \draw[circuit,line width=1.2pt] ($(negative plate)+(0,0,-0.14)$) -- ($(negative plate)+(0,0,0.14)$);
+  \node[above left] at ($(positive plate)+(0,0,0.17)$) {$+$};
+  \node[above right] at ($(negative plate)+(0,0,0.17)$) {$-$};
+  \node[below=8pt] at ($(positive plate)!0.5!(negative plate)$) {$V_x$};
+
+  \begin{scope}[shift={(6.76,0,-0.85)}]
+    \draw[outline,->] (0,0,0) -- (0.72,0,0) node[right] {$x$};
+    \draw[outline,->] (0,0,0) -- (0,0.77,0) node[above right,inner sep=1pt] {$y$};
+    \draw[outline,->] (0,0,0) -- (0,0,0.61) node[above] {$z$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

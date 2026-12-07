@@ -9,7 +9,7 @@
   <link rel="icon" href="./icon.png" type="image/png">
   <link rel="stylesheet" href="./styles.css">
   <script defer src="./entries.js"></script>
-  <script defer src="./app.js"></script>
+  <script defer src="./app.js?v=2"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -34,7 +34,7 @@
         <noscript><p>Enable JavaScript to browse entries and view activity.</p></noscript>
       </section>
 
-      <section id="results" class="panel search-results" aria-labelledby="list-title" hidden>
+      <section id="results" class="panel" aria-labelledby="list-title" hidden>
         <header class="panel-head">
           <h2 id="list-title" tabindex="-1">Search results</h2>
           <span class="panel-meta" id="result-count" role="status"></span>
@@ -43,10 +43,29 @@
       </section>
 
       <section id="recent" class="panel" aria-labelledby="recent-title">
-        <header class="panel-head">
-          <h2 id="recent-title">Recent updates</h2>
-        </header>
+        <header class="panel-head"><h2 id="recent-title">Recent updates</h2></header>
         <ul id="recent-entries" class="entry-list"></ul>
+      </section>
+
+      <section id="tags" class="panel" aria-labelledby="tags-title">
+        <header class="panel-head"><h2 id="tags-title">Tags</h2></header>
+        <div class="tag-strip" tabindex="0" aria-label="Available tags">
+          <ul id="tag-filters" class="tag-filters"></ul>
+        </div>
+        <section id="tag-results" aria-labelledby="tag-result-title" hidden>
+          <header class="panel-head tag-result-head">
+            <h3 id="tag-result-title" tabindex="-1"></h3>
+            <div class="list-controls">
+              <button id="tag-match-mode" class="tag-action" type="button" aria-controls="tag-entries"
+                aria-label="Match any selected tag. Switch to matching all selected tags.">Match any</button>
+              <button id="entry-sort" class="tag-action" type="button" aria-controls="tag-entries"
+                aria-label="Newest first. Switch to oldest first.">Newest</button>
+            </div>
+          </header>
+          <div class="tag-result-scroll" tabindex="0" aria-label="Matching entries">
+            <ul id="tag-entries" class="entry-list"></ul>
+          </div>
+        </section>
       </section>
 
       <section id="activity" class="panel" aria-labelledby="activity-title">

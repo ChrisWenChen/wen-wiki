@@ -1,0 +1,79 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\definecolor{ink}{HTML}{23374D}
+\definecolor{samplefill}{HTML}{EAF3FA}
+\definecolor{current}{HTML}{174D83}
+\definecolor{magnetic}{HTML}{9F4B16}
+\definecolor{electric}{HTML}{17634F}
+
+\newcommand{\sampleoutline}{\draw[sample] (0,0) rectangle (3.55,1.90);}
+
+\newcommand{\initialpanel}[2]{%
+  \sampleoutline
+  \node[carrier] (carrier) at (1.77,0.76) {$#1$};
+  \draw[drift] (carrier) -- (#2,0.76) node[midway,below] {$\mathbf v$};
+  \draw[magnetic force] (carrier) -- (1.77,1.61) node[midway,right] {$\mathbf F_B$};
+}
+
+\newcommand{\steadypanel}[5]{%
+  \sampleoutline
+  \node[local label,left] at (-0.14,1.90) {$y=W$};
+  \node[local label,left] at (-0.14,0) {$y=0$};
+  \foreach \position in {0.47,1.10,1.73,2.36,2.99} {
+    \node[edge charge] at (\position,0.20) {$#1$};
+    \node[edge charge] at (\position,1.70) {$#2$};
+  }
+  \draw[hall field] (1.77,#3) -- (1.77,#4) node[midway,right] {$E_y$};
+
+  % The meter's positive lead is always attached at y = 0.
+  \node[meter] (voltmeter) at (4.50,0.95) {$V$};
+  \draw[wire] (3.26,1.90) -- (3.26,2.13) -| (voltmeter.north);
+  \draw[wire] (3.26,0) -- (3.26,-0.23) -| (voltmeter.south);
+  \fill[ink] (3.26,1.90) circle[radius=1.4pt] (3.26,0) circle[radius=1.4pt];
+  \node[local label,right] at (4.56,1.45) {$-$};
+  \node[local label,right] at (4.56,0.45) {$+$};
+  \node[anchor=west] at (4.98,0.95) {$V_{\mathrm H} #5 0$};
+}
+
+\begin{document}
+\begin{tikzpicture}[
+  line cap=round, line join=round, >=Stealth,
+  every node/.style={text=ink,inner sep=2pt},
+  sample/.style={fill=samplefill,draw=ink,line width=0.65pt},
+  carrier/.style={circle,draw=ink,fill=white,line width=0.65pt,minimum size=0.40cm},
+  drift/.style={draw=current,text=current,line width=0.85pt,->},
+  magnetic force/.style={draw=magnetic,text=magnetic,line width=0.85pt,->},
+  hall field/.style={draw=electric,text=electric,line width=0.95pt,->},
+  edge charge/.style={text=ink,inner sep=0pt},
+  local label/.style={font=\small,inner sep=1pt},
+  meter/.style={circle,draw=ink,fill=white,line width=0.65pt,minimum size=0.63cm},
+  wire/.style={draw=ink,line width=0.65pt},
+  heading/.style={font=\sffamily\bfseries}
+]
+  % The coordinates, drive current, and magnetic field are shared by all panels.
+  \begin{scope}[shift={(0,5.32)}]
+    \draw[wire,->] (0,0) -- (0.60,0) node[right] {$x$};
+    \draw[wire,->] (0,0) -- (0,0.51) node[above] {$y$};
+  \end{scope}
+  \draw[drift] (2.67,5.49) -- (4.11,5.49) node[midway,above] {$I_x$};
+  \node at (6.58,5.49) {$\otimes\quad \mathbf B=B_z\hat{\mathbf z}\quad(B_z<0)$};
+
+  \node[heading] at (1.77,4.92) {Initial deflection};
+  \node[heading] at (6.60,4.92) {Steady state};
+  \node[left] at (-0.25,3.60) {$q>0$};
+  \node[left] at (-0.25,0.95) {$q<0$};
+
+  \begin{scope}[yshift=2.65cm]
+    \initialpanel{+}{3.02}
+    \begin{scope}[xshift=4.83cm]
+      \steadypanel{-}{+}{1.43}{0.47}{<}
+    \end{scope}
+  \end{scope}
+  \initialpanel{-}{0.52}
+  \begin{scope}[xshift=4.83cm]
+    \steadypanel{+}{-}{0.47}{1.43}{>}
+  \end{scope}
+\end{tikzpicture}
+\end{document}
