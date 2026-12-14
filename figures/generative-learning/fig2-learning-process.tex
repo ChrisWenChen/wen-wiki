@@ -1,0 +1,23 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{23374D}
+\definecolor{blueink}{HTML}{174D83}
+\definecolor{sky}{HTML}{EAF3FA}
+\definecolor{rust}{HTML}{9F4B16}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily, text=ink, >=Stealth,
+ box/.style={draw=blueink,rounded corners=3pt,minimum width=5.8cm,minimum height=1.05cm,align=center,line width=.65pt},
+ flow/.style={->,draw=blueink,line width=.85pt,shorten <=2pt,shorten >=2pt}]
+\node[box] (a) at (0,3.7) {Identify the physical problem.};
+\node[box] (b) at (0,2.1) {Note the assumptions and result.};
+\node[box,fill=sky,minimum height=2cm] (c) at (0,0) {\textbf{Learner}\\[4pt]Derive the result and explain\\the physics behind each step.};
+\node[box] (d) at (0,-2.2) {Write a note explaining the result\\in your own words.};
+\draw[flow] (a)--(b);
+\draw[flow] (b)--(c);
+\draw[flow] (c)--(d);
+\node[box,minimum width=3.65cm,minimum height=2cm,draw=rust,fill=orange!7] (e) at (8.85,0) {\textbf{LLM}\\[4pt]Check the reasoning\\and flag assumptions.};
+\draw[flow] ([yshift=12pt]c.east) -- node[above,font=\small\sffamily] {Reasoning and questions} ([yshift=12pt]e.west);
+\draw[flow,draw=rust] ([yshift=-12pt]e.west) -- node[below,font=\small\sffamily,text=rust] {Feedback and hints} ([yshift=-12pt]c.east);
+\end{tikzpicture}
+\end{document}

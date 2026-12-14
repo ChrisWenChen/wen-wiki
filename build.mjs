@@ -1,4 +1,4 @@
-import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { cp, readdir, readFile, writeFile } from 'node:fs/promises';
 import { Marked } from 'marked';
 import katex from 'katex';
 
@@ -17,7 +17,7 @@ function mathToken(displayMode) {
       if (match) return { type: name, raw: match[0], text: match[1].trim() };
     },
     renderer(token) {
-      const formula = katex.renderToString(token.text, { displayMode, output: 'mathml' });
+      const formula = katex.renderToString(token.text, { displayMode, output: 'htmlAndMathml' });
       return displayMode
         ? '<div class="math-display" id="eq-' + token.number + '">' + formula +
           '<span class="equation-number">(' + token.number + ')</span></div>\n'
@@ -39,6 +39,14 @@ markdown.use({
 const textParser = new markdown.Parser();
 const textRenderer = new markdown.TextRenderer();
 const segmenter = new Intl.Segmenter('en', { granularity: 'word' });
+const katexDist = new URL('./', import.meta.resolve('katex'));
+const mathAssets = new URL('./dist/katex/', import.meta.url);
+await cp(new URL('katex.min.css', katexDist), new URL('katex.min.css', mathAssets));
+await cp(new URL('../LICENSE', katexDist), new URL('LICENSE', mathAssets));
+await cp(new URL('fonts/', katexDist), new URL('fonts/', mathAssets), {
+  recursive: true, filter: path => !path.endsWith('.ttf') && !path.endsWith('.woff')
+});
+
 const source = new URL('./entries/', import.meta.url);
 const output = new URL('./dist/entries.js', import.meta.url);
 const files = (await readdir(source)).filter((filename) => filename.endsWith('.md'));

@@ -289,6 +289,10 @@ function route() {
     const body = element('div', 'article-body');
     // The build step renders local Markdown. Search input never enters this HTML.
     body.innerHTML = entry.html;
+    equationObserver.disconnect();
+    for (const display of body.querySelectorAll('.math-display > .katex-display')) {
+      equationObserver.observe(display);
+    }
     if (requestedAnchor) target = body.querySelector('#' + CSS.escape(requestedAnchor)) ?? title;
     appendUpdateHistory(body, entry);
     header.append(meta);
@@ -342,6 +346,24 @@ document.addEventListener('keydown', (event) => {
   event.preventDefault();
   if (home.hidden) location.hash = '';
   requestAnimationFrame(() => input.focus());
+});
+// KaTeX breaks at operators. Scale only indivisible groups such as aligned arrays.
+function fitEquation(display) {
+  const width = display.clientWidth;
+  if (!width) return;
+  const math = display.querySelector('.katex');
+  math.style.fontSize = '';
+  const widest = Math.max(0, ...Array.from(display.querySelectorAll('.katex-html > .katex-base'),
+    base => base.getBoundingClientRect().width));
+  if (widest > width) {
+    math.style.fontSize = parseFloat(getComputedStyle(math).fontSize) * (width - 2) / widest + 'px';
+  }
+}
+const equationObserver = new ResizeObserver(entries => {
+  for (const { target } of entries) fitEquation(target);
+});
+document.fonts.addEventListener('loadingdone', () => {
+  document.querySelectorAll('.math-display > .katex-display').forEach(fitEquation);
 });
 window.addEventListener('hashchange', route);
 document.querySelector('#year').textContent = String(new Date().getFullYear());

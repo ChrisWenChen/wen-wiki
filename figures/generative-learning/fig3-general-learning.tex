@@ -1,0 +1,24 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{23374D}
+\definecolor{blueink}{HTML}{174D83}
+\definecolor{sky}{HTML}{EAF3FA}
+\definecolor{rust}{HTML}{9F4B16}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily, text=ink, >=Stealth,
+ box/.style={draw=blueink,rounded corners=3pt,minimum width=5.8cm,minimum height=1.05cm,align=center,line width=.65pt},
+ flow/.style={->,draw=blueink,line width=.85pt,shorten <=2pt,shorten >=2pt}]
+\node[box] (a) at (0,2) {Define the question and list\\what is already known.};
+\node[box,fill=sky,minimum height=1.7cm] (b) at (0,0) {\textbf{Learner}\\[3pt]Propose an explanation and\\predict what would support it.};
+\node[box,minimum height=1.7cm,minimum width=3.8cm,draw=rust,fill=orange!7] (c) at (8,0) {\textbf{LLM}\\[3pt]Suggest alternatives\\and ways to test them.};
+\node[box] (d) at (0,-2) {Test the explanation against\\evidence and published work.};
+\node[box] (e) at (0,-3.75) {Write a note in your own words.\\State what remains uncertain.};
+\draw[flow] (a)--(b);
+\draw[flow] (b)--(d);
+\draw[flow] (d)--(e);
+\draw[flow] ([yshift=10pt]b.east)--node[above,font=\small\sffamily]{Reasoning} ([yshift=10pt]c.west);
+\draw[flow,draw=rust] ([yshift=-10pt]c.west)--node[above,font=\small\sffamily,text=rust]{Feedback} ([yshift=-10pt]b.east);
+\draw[flow,rounded corners=5pt] (d.east) -- (4.45,-2) node[right,align=left,font=\small\sffamily]{Revise if the evidence\\challenges the explanation.} |- ([yshift=-19pt]b.east);
+\end{tikzpicture}
+\end{document}
