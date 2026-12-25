@@ -1,0 +1,27 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{23374D}
+\definecolor{blueink}{HTML}{174D83}
+\definecolor{sky}{HTML}{EAF3FA}
+\definecolor{rust}{HTML}{9F4B16}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\large,text=ink,
+ box/.style={draw=blueink,rounded corners=4pt,line width=.75pt,minimum width=4.6cm,minimum height=1.32cm,align=center},
+ flow/.style={-{Stealth[length=6pt]},draw=blueink,line width=.95pt,shorten >=2pt,shorten <=2pt,rounded corners=4pt},
+ feedback/.style={flow,draw=rust}]
+\node (hist) at (0,0) {Past Codex prompts};
+\node[box,fill=sky] (ref) at (-2.85,-1.8) {\textbf{GPT}\\[2pt]Draft a reference};
+\node[box,fill=sky] (test) at (2.85,-1.8) {\textbf{MiMo Flash}\\[2pt]Edit the same input};
+\node[box] (eval) at (0,-4.1) {\textbf{Compare the two versions}\\[2pt]Check intent, wording, and structure};
+\node[box,draw=rust,text=rust,fill=orange!7,minimum width=4cm] (edit) at (6.05,-4.1) {Revise the\\editing prompt};
+\node[align=center,text=rust] (base) at (5.95,.2) {Initial prompt\\[-1pt]{\small Tested on Typeless-style examples}};
+\draw[flow] (hist.west) -| (ref.north);
+\draw[flow] (hist.east) -| ([xshift=-12pt]test.north);
+\draw[feedback] (base.south) -- ++(0,-.22) -| ([xshift=30pt]test.north);
+\draw[flow] (ref.south) -- (ref.south |- eval.north);
+\draw[flow] (test.south) -- (test.south |- eval.north);
+\draw[feedback] (eval.east) -- (edit.west);
+\draw[feedback] (edit.east) -- ++(.46,0) |- (test.east);
+\end{tikzpicture}
+\end{document}

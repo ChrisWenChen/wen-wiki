@@ -1,0 +1,35 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{23374D}
+\definecolor{blueink}{HTML}{174D83}
+\definecolor{sky}{HTML}{EAF3FA}
+\definecolor{rust}{HTML}{9F4B16}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\large,text=ink,
+ model/.style={draw=blueink,fill=sky,rounded corners=4pt,line width=.75pt,minimum width=3.8cm,minimum height=1.45cm,align=center},
+ flow/.style={-{Stealth[length=6pt]},draw=blueink,line width=1pt,shorten <=3pt,shorten >=3pt},
+ data/.style={minimum width=3.55cm,minimum height=1.35cm,align=center}]
+\node[data] (s) at (0,0) {\strut\\[4pt]Speech};
+\foreach \h [count=\i from -6] in {3,6,4,10,6,13,8,4,9,6,3,5,2}
+ \draw[blueink,line cap=round,line width=1.6pt] (\i*.107,.28-\h*.018)--(\i*.107,.28+\h*.018);
+\node[model] (a) at (5,0) {\textbf{ASR}\\[3pt]Speech recognition};
+\node[data] (t) at (10,0) {\strut\\[4pt]Raw transcript};
+\foreach \y/\w in {.46/.88,.28/.88,.10/.38}
+ \draw[blueink,line cap=round,line width=1.6pt] (9.12,\y)--(10+\w,\y);
+\node[data,text=rust] (p) at (0,-2.85) {\strut\\[4pt]Editing prompt};
+\foreach \y/\x in {.46/-.35,.28/.48,.10/-.08}{
+ \draw[rust,line width=1pt] (-.86,\y-2.85)--(.86,\y-2.85);
+ \fill[rust] (\x,\y-2.85) circle (1.85pt);}
+\node[model] (l) at (5,-2.85) {\textbf{LLM}\\[3pt]Text editing};
+\node[data] (o) at (10,-2.85) {\strut\\[4pt]Structured prompt};
+\foreach \y/\w in {.46/.82,.28/.48,.10/.7}{
+ \fill[blueink] (9.16,\y-2.85) circle (1.45pt);
+ \draw[blueink,line width=1.6pt,line cap=round] (9.4,\y-2.85)--(10+\w,\y-2.85);}
+\draw[flow] (s)--(a);
+\draw[flow] (a)--(t);
+\draw[flow,rounded corners=5pt] (t.south)--(10,-1.425)--node[above,font=\sffamily\small,fill=white,inner sep=2pt]{Optional editing} (5,-1.425)--(l.north);
+\draw[flow,draw=rust] (p)--(l);
+\draw[flow] (l)--(o);
+\end{tikzpicture}
+\end{document}
