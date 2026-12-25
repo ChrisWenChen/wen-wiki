@@ -3,7 +3,8 @@
   "title": "From Speech to Structured Prompts",
   "summary": "How to turn a spoken thought into a clear question or a set of instructions for an AI agent.",
   "updated": "2026-12-25",
-  "tags": ["ai-agents"]
+  "tags": ["ai-agents"],
+  "updateNote": "Added a walkthrough of my VoiceInk setup and two diagrams showing how I turn speech into prompts and refine them using past Codex conversations."
 }
 ---
 
